@@ -4,7 +4,16 @@
     <title>Horizons: medication safety in digital systems</title>
     <link>https://snbyrnes.github.io/Horizons/</link>
     <description>Medication safety alerts involving digital systems, collated from regulators, safety organisations and standards bodies worldwide.</description>
-    <lastBuildDate>Mon, 30 Nov 2026 12:26:17 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 00:55:24 GMT</lastBuildDate>
+    <item>
+      <title>FDA Software recalls: Device recall: iLet Bionic Pancreas iLet ACE Pump Model/Catalog Number: BB1001 UDI-DI code: 00850050080015 Software Version: (Color Rev E v. 3.3.11; Monochromatic…</title>
+      <link>https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=222744</link>
+      <guid isPermaLink="false">4c518ca3d2e25c</guid>
+      <pubDate>Mon, 23 Nov 2026 12:00:00 GMT</pubDate>
+      <description>Beta Bionics, Inc.. Certain iLet Bionic Pancreas firmware versions have a software defect that impacts an internal dose counter of the insulin pump after approximately 7 11 months of use and causes the device to stop delivering insulin. When this occurs, the pump becomes unresponsive and, after 30 minutes, triggers an &quot;iLet Malfunction (57)&quot; alarm that disables the pump until it is manually restarted. Restarting the…</description>
+      <category>Software, apps and cybersecurity</category>
+      <category>Infusion pumps and connected devices</category>
+    </item>
     <item>
       <title>HSSIB: Procurement, usability and adoption of ‘smart’ infusion pumps</title>
       <link>https://www.hssib.org.uk/patient-safety-investigations/procurement-usability-and-adoption-of-smart-infusion-pumps/</link>
@@ -20,6 +29,16 @@
       <pubDate>Tue, 17 Nov 2026 22:15:07 GMT</pubDate>
       <description>We’ve identified a significant safety risk posed by poorly implemented electronic prescribing and medicines administration (ePMA) systems. An ePMA system supports the safe, effective, and cost-effective use of medicines from a patient’s admission to hospital until their discharge.</description>
       <category>Electronic prescribing</category>
+    </item>
+    <item>
+      <title>FDA Software recalls: Device recall: Tandem Mobi Insulin Pump with Interoperable Technology (with Android Tandem Mobi Mobile app) Model/Catalog Number: 1015472</title>
+      <link>https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=223287</link>
+      <guid isPermaLink="false">58cb8d8324af92</guid>
+      <pubDate>Thu, 12 Nov 2026 12:00:00 GMT</pubDate>
+      <description>Tandem Diabetes Care, Inc.. A software defect in the Tandem Mobi mobile application for Android (versions 3.5.4, 3.5.2.2, and 3.5.2.1) in which the immediate ( Now ) portion of an Extended Bolus is incorrectly reduced to 0 units when the entered glucose value equals the user s active target glucose value; the deferred ( Later ) portion is delivered, but the total insulin delivered may be less than intended, and the…</description>
+      <category>Infusion pumps and connected devices</category>
+      <category>Software, apps and cybersecurity</category>
+      <category>Data, terminology and interoperability</category>
     </item>
     <item>
       <title>Läkemedelsverket: Gemensam övning ska stärka beredskapen vid läkemedelsbrist</title>
