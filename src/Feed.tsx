@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  alertLink, applyFilters, countActive, dayKey, dayLabel, DEFAULT_FILTERS, download, filtersToQuery, KIND_LABELS, languageName,
+  alertLink, applyFilters, countActive, dayKey, dayLabel, DEFAULT_FILTERS, download, filtersToQuery, KIND_LABELS, languageName, LENSES,
   markAllRead, plural, queryToFilters, RANGES, readSeenUntil, readStore, rowDate, SEV_LABEL, SEVERITIES, shortDate, synonymsFor,
   timeAgo, toCsv, writeStore,
   type Alert, type Dataset, type Filters,
@@ -46,7 +46,7 @@ export function Feed({ data, query, now }: { data: Dataset; query: string; now: 
   }
 
   const [seenUntil, setSeenUntil] = useState(readSeenUntil)
-  const { results, counts, freshCount } = useMemo(
+  const { results, counts, lensCounts, freshCount } = useMemo(
     () => applyFilters(data, filters, saved, now, seenUntil),
     [data, filters, saved, now, seenUntil],
   )
@@ -117,7 +117,9 @@ export function Feed({ data, query, now }: { data: Dataset; query: string; now: 
           <h1 id="overview-h">
             {filters.lens === 'digital'
               ? `${plural(results.length, 'alert')} involving digital systems ${period}`
-              : `${plural(results.length, 'medication safety alert')} ${period}`}
+              : filters.lens === 'shortages'
+                ? `${plural(results.length, 'medicine shortage notice')} ${period}`
+                : `${plural(results.length, 'medication safety alert')} ${period}`}
           </h1>
           <p className="overview-sub">
             {results.length > 0 && (
@@ -129,12 +131,15 @@ export function Feed({ data, query, now }: { data: Dataset; query: string; now: 
             From {sourceCount} of {plural(data.sources.length, 'source')}, refreshed {timeAgo(data.generatedAt, now)}.
           </p>
         </div>
-        <div className="lens" role="group" aria-label="Lens">
-          <button aria-pressed={filters.lens === 'all'} onClick={() => patch({ lens: 'all', open: '' })}>All medication safety</button>
-          <button aria-pressed={filters.lens === 'digital'} onClick={() => patch({ lens: 'digital', open: '' })}>
-            <span className="lens-dot" aria-hidden="true" />
-            Digital systems
-          </button>
+        {/* On wide screens this choice lives at the top of the filter panel. */}
+        <div className="lens" role="group" aria-label="Show">
+          {LENSES.map((l) => (
+            <button key={l.id} aria-pressed={filters.lens === l.id} onClick={() => patch({ lens: l.id, open: '' })}>
+              {l.id === 'digital' && <span className="lens-dot" aria-hidden="true" />}
+              {l.short}
+              <span className="lens-n">{lensCounts[l.id].toLocaleString()}</span>
+            </button>
+          ))}
         </div>
       </section>
 
@@ -164,6 +169,7 @@ export function Feed({ data, query, now }: { data: Dataset; query: string; now: 
           data={data}
           filters={filters}
           counts={counts}
+          lensCounts={lensCounts}
           patch={(p) => patch({ ...p, open: '' })}
           savedCount={saved.size}
           open={railOpen}
@@ -201,10 +207,6 @@ export function Feed({ data, query, now }: { data: Dataset; query: string; now: 
           </div>
 
           <div className="results-tools">
-            <label className="check research-toggle">
-              <input type="checkbox" checked={filters.research} onChange={() => patch({ research: !filters.research, open: '' })} />
-              <span className="check-l">Include research papers</span>
-            </label>
             {active > 0 && (
               <button className="link-btn" onClick={() => setFilters({ ...DEFAULT_FILTERS, lens: filters.lens, range: filters.range, sort: filters.sort, research: filters.research, q: filters.q })}>
                 Clear filters
@@ -240,7 +242,7 @@ export function Feed({ data, query, now }: { data: Dataset; query: string; now: 
                   ? 'You have not saved any alerts yet. Open an alert and choose Save to keep it here.'
                   : filters.fresh
                     ? 'Nothing new has arrived since your last visit.'
-                    : 'Try a longer time range, remove a filter, or switch the lens back to all medication safety.'}
+                    : 'Try a longer time range, remove a filter, or switch back to all medication safety.'}
               </p>
               <button className="btn" onClick={() => setFilters({ ...DEFAULT_FILTERS, range: 'all' })}>Show everything</button>
             </div>

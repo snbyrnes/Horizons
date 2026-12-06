@@ -184,6 +184,26 @@ export const EUROPE = [
     feeds: [{ url: 'https://www.lakemedelsverket.se/api/newslist/newsrss?query=&pageTypeId=1&from=&to=', fetch: { headers: { 'Accept-Language': 'sv' } }, include: 's[äa]kerhet|risk|[åa]terkall|indrag|varn|biverk|brist|restnot|f[öo]rv[äa]xl|felaktig|digital|programvar' }],
   },
   {
+    id: 'dmp',
+    name: 'Norwegian Medical Products Agency (DMP)',
+    short: 'DMP',
+    country: 'Norway',
+    region,
+    type: 'regulator',
+    lang: 'no',
+    home: 'https://www.dmp.no/nyheter',
+    // The news page fills itself from this endpoint. Results are not strictly newest first, so read three pages.
+    feeds: [1, 2, 3].map((pageIndex) => ({
+      adapter: 'json',
+      url: 'https://www.dmp.no/news/getnewspageresults/',
+      fetch: { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ languageCode: 'nor', orderBy: 'recent', pageIndex, filterByYear: [], filterByTheme: '' }) },
+      rows: (d) => d.Results ?? [],
+      map: (r) => ({ title: r.Title, url: new URL(r.Url, 'https://www.dmp.no').href, date: r.PublishDate, summary: r.Ingress }),
+      include: 'sikkerhet|risiko|tilbakekall|tilbaketrekk|advar|bivirk|mangel|rasjonering|forveksl|feil|forfalsk|digital|programvar|\\bKI\\b',
+      exclude: 'seminar|meldeskjema|Clinical Trials Information System',
+    })),
+  },
+  {
     id: 'dkma',
     name: 'Danish Medicines Agency',
     short: 'DKMA',

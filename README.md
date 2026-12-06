@@ -75,16 +75,14 @@ We tried these and could not read them automatically. **If you work with one of 
 | Joint Commission Sentinel Event Alerts | United States | The list is drawn in the browser by a search widget, so there is nothing to read from the page itself, and there is no feed. |
 | AHRQ Patient Safety Network (PSNet) | United States | The feed responds but has not been updated since March 2025. |
 | United States Pharmacopeia (USP) | United States | Refuses automated readers (access denied). |
-| ASHP drug shortages | United States | The RSS feed has been discontinued. |
+| ASHP drug shortages | United States | Bot challenge on the shortages list, and the RSS feed has been discontinued. US shortages come from the FDA list instead. |
 | CDC Health Alert Network | United States | The feed responds but is empty. |
 | Drug Shortages Canada | Canada | Bot challenge on the feed, and the API needs a registered account. |
 | NHS Specialist Pharmacy Service | United Kingdom | Bot challenge on every page and feed we tried. |
 | NHS England Digital: clinical safety (DCB0129 and DCB0160) | United Kingdom | Bot challenge on news and clinical safety pages. |
 | Patient Safety Learning hub | United Kingdom | Bot challenge on the site and its feeds. |
 | NHS Wales patient safety alerts and notices | United Kingdom | We could not find a dated list of alerts or a feed. |
-| NHS Scotland incidents and alerts (NSS IRIC) | United Kingdom | No dated list or feed; the page points to other sites. |
 | CBG-MEB (Medicines Evaluation Board) | Netherlands | News is drawn in the browser and there is no feed. Lareb covers the Netherlands for now. |
-| Norwegian Medical Products Agency (DMP) | Norway | News is drawn in the browser and there is no feed. |
 | ISMP Spain | Spain | Rate-limited our first request. |
 | NSW Clinical Excellence Commission medication safety updates | Australia | Readable from an ordinary connection, but refuses requests from the servers that run our updates. |
 | Hong Kong Drug Office | Hong Kong | Readable, but its safety news re-posts notices from regulators we already read directly, and we could not separate out its own notices. |

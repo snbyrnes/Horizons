@@ -1,5 +1,6 @@
 // One adapter per feed format. Each returns raw items: { title, url, date, summary, [extra] }.
-import { fetchText, fetchJson, parseFeed, parseHtmlList, toPlain } from './lib.mjs'
+import * as cheerio from 'cheerio'
+import { fetchText, fetchJson, mapLimit, parseFeed, parseHtmlList, toPlain } from './lib.mjs'
 
 const daysAgo = (n) => new Date(Date.now() - n * 864e5)
 const ymd = (d) => d.toISOString().slice(0, 10)
@@ -12,7 +13,17 @@ export const adapters = {
 
   /** Server-rendered listing page; selectors live in the source config. */
   async html(feed) {
-    return parseHtmlList(await fetchText(feed.url, feed.fetch), feed.select, feed.url)
+    let items = parseHtmlList(await fetchText(feed.url, feed.fetch), feed.select, feed.url)
+    // Some listings carry no dates; select.detailDate reads one from each item's own page.
+    if (feed.select.detailDate) {
+      if (feed.take) items = items.slice(0, feed.take)
+      await mapLimit(items, 3, async (item) => {
+        try {
+          item.date = cheerio.load(await fetchText(item.url, feed.fetch))(feed.select.detailDate).first().text().replace(/\s+/g, ' ').trim()
+        } catch { /* left undated: the run assigns the day we first saw it */ }
+      })
+    }
+    return items
   },
 
   /** GOV.UK search API. feed.query is the query string without count/order/fields. */
@@ -62,6 +73,30 @@ export const adapters = {
     }))
   },
 
+  /** openFDA current drug shortages. One row per pack size, so rows are grouped into one item per medicine. */
+  async openfdaShortages(feed) {
+    const data = await openFdaGet(`https://api.fda.gov/drug/shortages.json?search=status:%22Current%22&sort=initial_posting_date:desc&limit=${feed.limit ?? 1000}`)
+    const byName = new Map()
+    for (const r of data.results ?? []) {
+      if (!r.generic_name) continue
+      if (!byName.has(r.generic_name)) byName.set(r.generic_name, [])
+      byName.get(r.generic_name).push(r)
+    }
+    const us = (d) => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(d ?? ''); return m ? `${m[3]}-${m[1]}-${m[2]}` : '' }
+    return [...byName].map(([name, rows]) => {
+      const companies = [...new Set(rows.map((r) => r.company_name).filter(Boolean))]
+      const unavailable = rows.filter((r) => /unavailable/i.test(r.availability ?? '')).length
+      return {
+        title: `Shortage: ${name}`,
+        url: `https://www.accessdata.fda.gov/scripts/drugshortages/dsp_ActiveIngredientDetails.cfm?AI=${encodeURIComponent(name)}&st=c`,
+        key: name,
+        // Dated by when the shortage was first posted, so later revisions do not bring it back to the top.
+        date: rows.map((r) => us(r.initial_posting_date)).filter(Boolean).sort()[0] ?? '',
+        summary: `${rows.length} ${rows.length === 1 ? 'presentation' : 'presentations'} listed${unavailable ? `, ${unavailable} unavailable` : ''}. ${companies.slice(0, 6).join(', ')}${companies.length > 6 ? ` and ${companies.length - 6} more` : ''}.`,
+      }
+    })
+  },
+
   /** Health Canada's open recalls dataset: one large JSON array, newest first. */
   async healthCanada(feed) {
     const data = await fetchJson(feed.url, { timeout: 120000 })
@@ -109,7 +144,7 @@ export const adapters = {
 
   /** Any JSON endpoint: feed.rows picks the array, feed.map turns a record into an item. */
   async json(feed) {
-    const data = await fetchJson(feed.url, { timeout: 90000 })
+    const data = await fetchJson(feed.url, { timeout: 90000, ...feed.fetch })
     return (feed.rows ? feed.rows(data) : data).map(feed.map).filter(Boolean)
   },
 

@@ -1,5 +1,13 @@
 export type Severity = 'critical' | 'high' | 'advisory' | 'info'
-export type Lens = 'all' | 'digital'
+export type Lens = 'all' | 'digital' | 'shortages'
+
+/** The three ways to look at the list. Shortages are a view of their own because they arrive in bulk. */
+export const LENSES: { id: Lens; label: string; short: string }[] = [
+  { id: 'all', label: 'All medication safety', short: 'All' },
+  { id: 'digital', label: 'Digital systems', short: 'Digital' },
+  { id: 'shortages', label: 'Shortages', short: 'Shortages' },
+]
+const inLens = (a: Alert, lens: Lens) => (lens === 'digital' ? a.digital : lens === 'shortages' ? a.kind === 'shortage' : true)
 
 export interface Alert {
   id: string
@@ -213,7 +221,8 @@ export function filtersToQuery(f: Filters): string {
 export function queryToFilters(query: string): Filters {
   const p = new URLSearchParams(query)
   const f: Filters = { ...DEFAULT_FILTERS }
-  if (p.get('lens') === 'digital') f.lens = 'digital'
+  const lens = p.get('lens')
+  if (lens === 'digital' || lens === 'shortages') f.lens = lens
   f.q = p.get('q') ?? ''
   const range = p.get('range')
   if (range && RANGES.some((r) => r.id === range)) f.range = range
@@ -252,6 +261,8 @@ export interface FilterResult {
   results: Alert[]
   /** For each facet, counts of each value with all other filters applied. */
   counts: Record<FacetKey, Record<string, number>>
+  /** How many alerts each lens would show with every other filter applied. */
+  lensCounts: Record<Lens, number>
   /** How many alerts in the current lens were first seen since the last visit (ignores other filters). */
   freshCount: number
 }
@@ -262,13 +273,14 @@ export function applyFilters(ds: Dataset, f: Filters, saved: Set<string>, now: n
   const match = searchMatcher(f.q)
   const counts = Object.fromEntries(LIST_KEYS.map((k) => [k, {}])) as FilterResult['counts']
   const results: Alert[] = []
+  const lensCounts: Record<Lens, number> = { all: 0, digital: 0, shortages: 0 }
   let freshCount = 0
 
   for (const a of ds.alerts) {
-    if (f.lens === 'digital' && !a.digital) continue
+    const shown = inLens(a, f.lens)
     const background = a.kind === 'research' && !f.research && !f.kind.includes('research') && !f.saved
     const isFresh = seenUntil != null && a.seen > seenUntil
-    if (isFresh && !background) freshCount++
+    if (shown && isFresh && !background) freshCount++
     if (background) continue
     if (f.saved && !saved.has(a.id)) continue
     if (f.fresh && !isFresh) continue
@@ -277,6 +289,8 @@ export function applyFilters(ds: Dataset, f: Filters, saved: Set<string>, now: n
     if (!f.fresh && !f.saved && a.time < since) continue
     const pass = LIST_KEYS.map((k) => passesFacet(a, k, f[k], ds))
     const failed = pass.filter((p) => !p).length
+    if (failed === 0) for (const l of LENSES) if (inLens(a, l.id)) lensCounts[l.id]++
+    if (!shown) continue
     if (failed === 0) results.push(a)
     // A facet's counts ignore that facet's own selection.
     LIST_KEYS.forEach((k, i) => {
@@ -287,7 +301,7 @@ export function applyFilters(ds: Dataset, f: Filters, saved: Set<string>, now: n
     })
   }
   if (f.sort === 'severity') results.sort((x, y) => SEV_RANK[x.severity] - SEV_RANK[y.severity] || y.time - x.time)
-  return { results, counts, freshCount }
+  return { results, counts, lensCounts, freshCount }
 }
 
 /* ---------- Export and sharing ---------- */

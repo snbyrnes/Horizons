@@ -82,6 +82,26 @@ export const UK_IRELAND = [
     feeds: [{ url: 'https://www.healthcareimprovementscotland.scot/feed/' }],
   },
   {
+    id: 'nss-iric',
+    name: 'NHS Scotland Incident Reporting and Investigation Centre (IRIC) safety alerts',
+    short: 'NSS IRIC',
+    country: 'United Kingdom',
+    region,
+    type: 'healthcare',
+    home: 'https://www.nss.nhs.scot/health-facilities/incidents-and-alerts/',
+    // Mostly equipment and facilities notices; keep the ones about medicines or digital systems.
+    filter: 'medication',
+    hints: { kind: 'alert' },
+    feeds: [1, 2].map((page) => ({
+      adapter: 'html',
+      url: `https://www.nss.nhs.scot/publications/?publicationType=IRIC+safety+alert&page=${page}`,
+      // Device Safety Information and National Patient Safety Alerts are MHRA notices re-issued for Scotland; we read those from MHRA.
+      exclude: '^DSI/|^NatPSA',
+      // The summary line names the product; the title is only a reference number.
+      select: { item: 'article.category-item', title: 'p.category-item__summary', link: 'a.category-item__link', detailDate: 'header.article-header p:contains("Published on")' },
+    })),
+  },
+  {
     id: 'hpra',
     name: 'Health Products Regulatory Authority',
     short: 'HPRA',

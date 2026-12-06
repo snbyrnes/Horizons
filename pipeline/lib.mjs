@@ -6,17 +6,20 @@ export const USER_AGENT = 'Mozilla/5.0 (compatible; HorizonMedSafety/1.0)'
 
 const inFlight = new Map()
 
-/** GET a URL as text. Identical URLs are fetched once per run. */
+/** Fetch a URL as text (GET, or POST when opts.body is given). Identical requests are made once per run. */
 export function fetchText(url, opts) {
-  if (!inFlight.has(url)) inFlight.set(url, fetchTextOnce(url, opts))
-  return inFlight.get(url)
+  const key = opts?.body ? `${url} ${opts.body}` : url
+  if (!inFlight.has(key)) inFlight.set(key, fetchTextOnce(url, opts))
+  return inFlight.get(key)
 }
 
-async function fetchTextOnce(url, { timeout = 30000, retries = 2, headers = {} } = {}) {
+async function fetchTextOnce(url, { timeout = 30000, retries = 2, headers = {}, body } = {}) {
   let lastErr
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
       const res = await fetch(url, {
+        method: body ? 'POST' : 'GET',
+        body,
         headers: {
           'User-Agent': USER_AGENT,
           // Plain curl-like headers: several regulators return empty or hanging responses to

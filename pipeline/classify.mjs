@@ -11,7 +11,7 @@ export const TOPICS = [
     id: 'eprescribing',
     label: 'Electronic prescribing',
     strong: rx([
-      'e-?prescri\\w*', 'electronic(?:ally)? prescri\\w*', 'EPMA\\b', 'CPOE\\b', 'eMAR\\b', 'e-?MAR\\b',
+      'e-?prescri\\w*', 'electronic(?:ally)? prescri\\w*', 'EPMA\\b', 'HEPMA\\b', 'CPOE\\b', 'eMAR\\b', 'e-?MAR\\b',
       'computeri[sz]ed (?:physician|provider|prescriber) order entry', 'order entry', 'order sets?\\b',
       'electronic medic(?:ation|ines) (?:management|administration|record|chart)\\w*',
       'prescribing (?:system|software|platform|module)s?', 'electronic (?:transfer of )?prescriptions?',
@@ -167,11 +167,13 @@ const ACTION = rx([
   'falsified', 'counterfeit', 'urgent\\w*', 'do not use', 'stop using', 'boxed warning',
   'r[üu]ckruf\\w*', 'chargenr[üu]ckruf', 'sicherheitsinformation\\w*', 'risiko\\w*', 'rappel\\w*', 'retrait\\w*', 'risque\\w*', 'retirada', 'retiro\\b', 'riesgo\\w*',
   'advertencia', 'kans op', 'risico\\w*', 'waarschuwing\\w*', 'varning\\w*', '[åa]terkall\\w*', 'indrag\\w*',
+  'tilbakekall\\w*', 'tilbaketrekk\\w*', 'advarsel\\w*', 'feil dos\\w+',
 ])
 const ADVISORY = rx([
   'safety (?:communication|update|notice|information|advice|bulletin|review)', 'advice\\b', 'reminder', 'caution\\w*', 'precaution\\w*', 'guidance', 'bulletin', 'shortage\\w*',
   'supply (?:issue|disruption|problem)s?', 'discontinu\\w+', 'label(?:l)?ing (?:change|update)s?', 'recommendation\\w*', 'look-?alike', 'sound-?alike', 'monitoring', 'update\\w*',
   'information for (?:healthcare|health) professionals', 'bijwerking\\w*', 'biverk\\w+', 'nebenwirkung\\w*', 'lieferengp\\w+', 'desabastec\\w+', 'restnot\\w*',
+  'legemiddelmangel', 'mangel p[åa]', 'rasjonering',
 ])
 // Wording that signals a notice is routine, positive or administrative, whatever else it mentions.
 const ROUTINE = rx([
@@ -180,8 +182,8 @@ const ROUTINE = rx([
 ])
 
 const KIND = [
-  ['recall', rx(['recall\\w*', 'defect notification', '\\(type (?:I{1,3}|[123])\\)', 'withdraw\\w+', 'field safety', 'market action', 'correction\\b', 'r[üu]ckruf\\w*', 'rappel de', 'retrait\\w*', 'retirada', 'retiro\\b', 'quarantine'])],
-  ['shortage', rx(['shortage\\w*', 'supply (?:issue|disruption|problem|constraint)s?', 'discontinu\\w+', 'out of stock', 'lieferengp\\w+', 'rupture de stock', 'desabastec\\w+'])],
+  ['recall', rx(['recall\\w*', 'defect notification', '\\(type (?:I{1,3}|[123])\\)', 'withdraw\\w+', 'field safety', 'market action', 'correction\\b', 'r[üu]ckruf\\w*', 'rappel de', 'retrait\\w*', 'retirada', 'retiro\\b', 'quarantine', 'tilbakekall\\w*', 'tilbaketrekk\\w*'])],
+  ['shortage', rx(['shortage\\w*', 'supply (?:issue|disruption|problem|constraint)s?', 'discontinu\\w+', 'out of stock', 'lieferengp\\w+', 'rupture de stock', 'desabastec\\w+', 'legemiddelmangel', 'mangel p[åa]', 'rasjonering'])],
   ['research', rx(['systematic review', 'cohort study', 'randomi[sz]ed', 'cross-sectional', 'qualitative study', 'retrospective', 'scoping review', 'meta-analysis'])],
   ['report', rx(['round-?up', 'investigation\\w*', 'report\\b', 'annual report', 'review of', 'analysis of', 'lessons', 'learning from', 'case stud(?:y|ies)', 'newsletter', 'bulletin', 'meeting highlights'])],
   ['guidance', rx(['guidance', 'guideline\\w*', 'standard\\w*', 'best practices?', 'recommendation\\w*', 'framework', 'toolkit', 'consultation', 'position statement', 'specification'])],

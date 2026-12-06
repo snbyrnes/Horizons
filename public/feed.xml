@@ -2,9 +2,9 @@
 <rss version="2.0">
   <channel>
     <title>Horizons: medication safety in digital systems</title>
-    <link>https://snbyrnes.github.io/Horizons/</link>
+    <link>https://example.github.io/horizons/</link>
     <description>Medication safety alerts involving digital systems, collated from regulators, safety organisations and standards bodies worldwide.</description>
-    <lastBuildDate>Sun, 06 Dec 2026 00:40:47 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 10:36:47 GMT</lastBuildDate>
     <item>
       <title>FDA Software recalls: Device recall: iLet Bionic Pancreas iLet ACE Pump Model/Catalog Number: BB1001 UDI-DI code: 00850050080015 Software Version: (Color Rev E v. 3.3.11; Monochromatic…</title>
       <link>https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=222744</link>
@@ -41,6 +41,14 @@
       <category>Data, terminology and interoperability</category>
     </item>
     <item>
+      <title>DMP: Utvikler du KI eller programvare som medisinsk utstyr?</title>
+      <link>https://www.dmp.no/nyheter/utvikler-du-ki-eller-programvare-som-medisinsk-utstyr</link>
+      <guid isPermaLink="false">252b5d022cacbf</guid>
+      <pubDate>Wed, 11 Nov 2026 12:00:00 GMT</pubDate>
+      <description>DMP styrker veiledningen og arbeider med et nytt regulatorisk hurtigspor som skal gi utvalgte virksomheter tettere veiledning.</description>
+      <category>Software, apps and cybersecurity</category>
+    </item>
+    <item>
       <title>Läkemedelsverket: Gemensam övning ska stärka beredskapen vid läkemedelsbrist</title>
       <link>https://www.lakemedelsverket.se/link/0a6769a2879640aca7be360b83932bc9.aspx</link>
       <guid isPermaLink="false">3000e5ee80018e</guid>
@@ -63,6 +71,14 @@
       <pubDate>Thu, 17 Sep 2026 11:59:22 GMT</pubDate>
       <description>Martindale Pharmaceuticals has informed the MHRA of an error with the linear barcode of some batches of Clobazam 5mg/5mL and 10mg/5mL Oral Suspension 150mL.</description>
       <category>Barcode and scanning</category>
+    </item>
+    <item>
+      <title>NSS IRIC: SAN2606 - System C CMM HEPMA incorrect age rounding in infants: potential impact on prescribing and clinical decision-making</title>
+      <link>https://www.nss.nhs.scot/publications/safety-action-notice-san2606/</link>
+      <guid isPermaLink="false">b78f90d552ab45</guid>
+      <pubDate>Wed, 09 Sep 2026 12:00:00 GMT</pubDate>
+      <description>SAN2606 - System C CMM HEPMA incorrect age rounding in infants: potential impact on prescribing and clinical decision-making</description>
+      <category>Electronic prescribing</category>
     </item>
     <item>
       <title>FDA Software recalls: Device recall: Baxter Novum IQ Syringe Pump, Model Number 40800BAXUS</title>

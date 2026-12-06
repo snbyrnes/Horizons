@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T00:40:47.079Z",
+ "generatedAt": "2026-12-06T10:36:47.876Z",
  "sources": [
   {
    "id": "aemps",
@@ -163,22 +163,6 @@
    "latest": "2026-11-27T09:54:00.000Z"
   },
   {
-   "id": "drap",
-   "name": "Drug Regulatory Authority of Pakistan recall alerts",
-   "short": "DRAP",
-   "country": "Pakistan",
-   "region": "Asia-Pacific",
-   "type": "regulator",
-   "home": "https://www.dra.gov.pk/",
-   "lang": "en",
-   "status": "ok",
-   "lastChecked": "2026-12-06T00:40:47.079Z",
-   "lastSuccess": "2026-12-06T00:40:47.079Z",
-   "count": 21,
-   "digitalCount": 0,
-   "latest": "2026-12-04T09:56:49.000Z"
-  },
-  {
    "id": "ecri-ismp",
    "name": "ECRI and the Institute for Safe Medication Practices (ISMP)",
    "short": "ECRI and ISMP",
@@ -274,6 +258,22 @@
    "count": 15,
    "digitalCount": 0,
    "latest": "2026-11-09T12:00:00.000Z"
+  },
+  {
+   "id": "fda-shortages",
+   "name": "FDA drug shortages (openFDA)",
+   "short": "FDA Shortages",
+   "country": "United States",
+   "region": "North America",
+   "type": "regulator",
+   "home": "https://www.accessdata.fda.gov/scripts/drugshortages/",
+   "lang": "en",
+   "status": "ok",
+   "lastChecked": "2026-12-06T10:35:23.110Z",
+   "lastSuccess": "2026-12-06T10:35:23.110Z",
+   "count": 8,
+   "digitalCount": 0,
+   "latest": "2026-11-16T12:00:00.000Z"
   },
   {
    "id": "fda-device-recalls",
@@ -565,6 +565,38 @@
    "count": 2,
    "digitalCount": 1,
    "latest": "2025-12-11T15:01:07.000Z"
+  },
+  {
+   "id": "nss-iric",
+   "name": "NHS Scotland Incident Reporting and Investigation Centre (IRIC) safety alerts",
+   "short": "NSS IRIC",
+   "country": "United Kingdom",
+   "region": "UK and Ireland",
+   "type": "healthcare",
+   "home": "https://www.nss.nhs.scot/health-facilities/incidents-and-alerts/",
+   "lang": "en",
+   "status": "ok",
+   "lastChecked": "2026-12-06T10:36:47.876Z",
+   "lastSuccess": "2026-12-06T10:36:47.876Z",
+   "count": 2,
+   "digitalCount": 1,
+   "latest": "2026-12-03T12:00:00.000Z"
+  },
+  {
+   "id": "dmp",
+   "name": "Norwegian Medical Products Agency (DMP)",
+   "short": "DMP",
+   "country": "Norway",
+   "region": "Europe",
+   "type": "regulator",
+   "home": "https://www.dmp.no/nyheter",
+   "lang": "no",
+   "status": "ok",
+   "lastChecked": "2026-12-06T10:35:23.110Z",
+   "lastSuccess": "2026-12-06T10:35:23.110Z",
+   "count": 7,
+   "digitalCount": 1,
+   "latest": "2026-11-19T12:00:00.000Z"
   },
   {
    "id": "nsw-sabs",

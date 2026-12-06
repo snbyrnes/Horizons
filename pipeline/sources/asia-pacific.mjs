@@ -93,15 +93,4 @@ export const ASIA_PACIFIC = [
       { url: 'https://www.pmda.go.jp/rss_008.xml', include: 'ANZEN|safety|risk|caution|recall', exclude: 'SHINSA|companion diagnostic' },
     ],
   },
-  {
-    id: 'drap',
-    name: 'Drug Regulatory Authority of Pakistan recall alerts',
-    short: 'DRAP',
-    country: 'Pakistan',
-    region,
-    type: 'regulator',
-    home: 'https://www.dra.gov.pk/',
-    hints: { kind: 'recall' },
-    feeds: [{ url: 'https://www.dra.gov.pk/category/safety_information/safety_alerts/recall_alerts/feed/' }],
-  },
 ]

@@ -148,7 +148,10 @@ button { cursor: pointer; }
 .lens button[aria-pressed='true']:has(.lens-dot) { background: var(--digital); color: var(--surface); box-shadow: none; }
 .lens-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--digital); }
 .lens button[aria-pressed='true'] .lens-dot { background: currentColor; }
-@media (max-width: 420px) { .lens button { padding-inline: 12px; font-size: 0.94rem; } }
+.lens-n { font-weight: 500; font-size: 0.84rem; font-variant-numeric: tabular-nums; opacity: 0.8; }
+@media (max-width: 420px) { .lens button { padding-inline: 10px; font-size: 0.92rem; gap: 6px; } }
+/* The filter panel is always visible at this width and carries the same choice. */
+@media (min-width: 960px) { .lens { display: none; } }
 
 .banner { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; padding: 10px 14px; border-radius: var(--radius); margin-bottom: 12px; font-size: 0.96rem; }
 .banner-new { background: var(--digital-soft); border-left: 5px solid var(--digital); }
@@ -182,6 +185,13 @@ button { cursor: pointer; }
 .sev-dot-high::before { background: var(--high); }
 .sev-dot-advisory::before { background: var(--advisory); }
 
+.view { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px 8px; }
+.view legend { float: left; width: 100%; }
+.view-opt { font-weight: 600; padding-block: 6px; }
+.view-opt:has(input:checked) { background: var(--sunken); }
+.view-digital .check-l::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; background: var(--digital); }
+.view-toggles { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+
 .filters-toggle { display: none; }
 
 @media (max-width: 959px) {
@@ -213,7 +223,6 @@ button { cursor: pointer; }
 .ranges button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
 .ranges button:focus-visible { outline-offset: -3px; }
 
-.research-toggle { margin-inline: 0; }
 
 .day { margin-top: 22px; }
 .day-h { font-size: 0.98rem; font-weight: 700; display: flex; align-items: baseline; gap: 8px; padding-bottom: 6px; position: sticky; top: 0; background: var(--paper); z-index: 2; padding-top: 6px; }

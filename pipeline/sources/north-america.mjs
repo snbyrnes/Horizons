@@ -82,6 +82,18 @@ export const NORTH_AMERICA = [
     ],
   },
   {
+    id: 'fda-shortages',
+    name: 'FDA drug shortages (openFDA)',
+    short: 'FDA Shortages',
+    country: 'United States',
+    region,
+    type: 'regulator',
+    home: 'https://www.accessdata.fda.gov/scripts/drugshortages/',
+    dayFirst: false,
+    hints: { kind: 'shortage', minSeverity: 'advisory' },
+    feeds: [{ adapter: 'openfdaShortages' }],
+  },
+  {
     id: 'onc-healthit',
     name: 'ASTP/ONC Health IT blog',
     short: 'ASTP/ONC',

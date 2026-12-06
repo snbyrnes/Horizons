@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { KIND_LABELS, REGIONS, SEVERITIES, TYPE_LABELS, type Dataset, type FacetKey, type Filters } from './data'
+import { KIND_LABELS, LENSES, REGIONS, SEVERITIES, TYPE_LABELS, type Dataset, type FacetKey, type Filters, type Lens } from './data'
 
 interface Props {
   data: Dataset
   filters: Filters
   counts: Record<FacetKey, Record<string, number>>
+  lensCounts: Record<Lens, number>
   patch: (p: Partial<Filters>) => void
   savedCount: number
   /** On narrow screens the rail is a dialog; on wide screens it is always visible. */
@@ -14,7 +15,7 @@ interface Props {
 
 const FOCUSABLE = 'button, input, select, a[href]'
 
-export function FilterRail({ data, filters, counts, patch, savedCount, open, onClose }: Props) {
+export function FilterRail({ data, filters, counts, lensCounts, patch, savedCount, open, onClose }: Props) {
   const rail = useRef<HTMLElement>(null)
   const done = useRef<HTMLButtonElement>(null)
 
@@ -87,6 +88,23 @@ export function FilterRail({ data, filters, counts, patch, savedCount, open, onC
           <strong>Filters</strong>
           <button ref={done} className="btn" onClick={onClose}>Done</button>
         </div>
+
+        <fieldset className="facet view">
+          <legend>Show</legend>
+          {LENSES.map((l) => (
+            <label key={l.id} className={`check view-opt view-${l.id}`}>
+              <input type="radio" name="lens" checked={filters.lens === l.id} onChange={() => patch({ lens: l.id })} />
+              <span className="check-l">{l.label}</span>
+              <span className="check-n">{lensCounts[l.id].toLocaleString()}</span>
+            </label>
+          ))}
+          <div className="view-toggles">
+            <label className="check">
+              <input type="checkbox" checked={filters.research} onChange={() => patch({ research: !filters.research })} />
+              <span className="check-l">Include research papers</span>
+            </label>
+          </div>
+        </fieldset>
 
         {group('sev', 'Severity', SEVERITIES)}
         {group('topic', 'Digital topic', Object.entries(data.topics).map(([id, label]) => ({ id, label })))}
