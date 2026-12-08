@@ -4,7 +4,16 @@
     <title>Horizons: medication safety in digital systems</title>
     <link>https://snbyrnes.github.io/Horizons/</link>
     <description>Medication safety alerts involving digital systems, collated from regulators, safety organisations and standards bodies worldwide.</description>
-    <lastBuildDate>Mon, 07 Dec 2026 12:25:57 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 00:37:52 GMT</lastBuildDate>
+    <item>
+      <title>FDA MedWatch: Balloon Pump Correction: Datascope/Getinge Updates Use Instructions for Cardiosave Hybrid and Cardiosave Rescue Intra-Aortic Balloon Pump</title>
+      <link>http://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/balloon-pump-correction-datascopegetinge-updates-use-instructions-cardiosave-hybrid-and-cardiosave</link>
+      <guid isPermaLink="false">5982729ba7ec34</guid>
+      <pubDate>Mon, 07 Dec 2026 05:00:00 GMT</pubDate>
+      <description>Cardiosave intra-aortic balloon pump software version D.03 may trigger an Autofill Failure Alarm, interrupting therapy and risking hemodynamic instability.</description>
+      <category>Infusion pumps and connected devices</category>
+      <category>Software, apps and cybersecurity</category>
+    </item>
     <item>
       <title>FDA Software recalls: Device recall: iLet Bionic Pancreas iLet ACE Pump Model/Catalog Number: BB1001 UDI-DI code: 00850050080015 Software Version: (Color Rev E v. 3.3.11; Monochromatic…</title>
       <link>https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=222744</link>
